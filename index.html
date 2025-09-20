@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Glassy Password Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background blobs -->
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+
+  <!-- Random floating particles -->
+  <script>
+    for (let i = 0; i < 30; i++) {
+      const dot = document.createElement("div");
+      dot.className = "particle";
+      dot.style.left = Math.random() * 100 + "vw";
+      dot.style.animationDuration = (6 + Math.random() * 8) + "s";
+      dot.style.animationDelay = (Math.random() * 10) + "s";
+      document.body.appendChild(dot);
+    }
+  </script>
+
+  <!-- Main glassy container -->
+  <div class="container">
+    <h2>Password Generator</h2>
+
+    <div class="password-box">
+      <span id="password">••••••••</span>
+      <button class="btn" onclick="regenerate()">↻</button>
+      <button class="btn" onclick="copyPassword()">Copy</button>
+    </div>
+
+    <div class="strength" id="strength">Strength: –</div>
+
+    <div class="controls">
+      <div class="length-control">
+        <button class="btn" onclick="changeLength(-1)">-</button>
+        <input type="range" id="lengthRange" min="4" max="32" value="12" oninput="updateLength()">
+        <button class="btn" onclick="changeLength(1)">+</button>
+      </div>
+      <div>Password length: <span id="lengthVal">12</span></div>
+    </div>
+
+    <div class="options">
+      <div class="option active" id="optUpper" onclick="toggleOption('upper')">ABC</div>
+      <div class="option active" id="optLower" onclick="toggleOption('lower')">abc</div>
+      <div class="option active" id="optNumber" onclick="toggleOption('number')">123</div>
+      <div class="option" id="optSymbol" onclick="toggleOption('symbol')">#$&</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
